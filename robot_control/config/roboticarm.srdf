@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<robot name = "robotic_arm">
+
+    <group name="arm">
+        <chain base_link="base_link" tip_link="ee_link"/>
+    </group>
+
+    <end_effector name="ee" parent_link="ee_link" group="arm"/>
+
+    <group name="gripper">
+        <joint name="joint_R_gear"/>
+    </group>
+    <group_state name="home" group="arm">
+        <joint name = "joint1" value="0"/>
+        <joint name = "joint2" value="0"/>
+        <joint name = "joint3" value="0"/>
+        <joint name = "joint4" value="0"/>
+        <joint name = "joint5" value="0"/>
+    </group_state>
+
+    <group_state name="home" group="gripper">
+        <joint name="joint_R_gear" value="0"/>
+    </group_state>
+
+    <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+
+    <disable_collisions link1="base_link" link2="link1" reason="Adjacent"/>
+    <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
+    <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
+    <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
+    <disable_collisions link1="link4" link2="link5" reason="Adjacent"/>
+
+    <disable_collisions link1="base_link" link2="link4" reason="Never"/>
+    <disable_collisions link1="base_link" link2="link5" reason="Never"/>
+    <disable_collisions link1="link1" link2="link4" reason="Never"/>
+    <disable_collisions link1="link1" link2="link5" reason="Never"/>
+    <disable_collisions link1="link2" link2="link4" reason="Never"/>
+    <disable_collisions link1="link2" link2="link5" reason="Never"/>
+
+    <disable_collisions link1="link5" link2="link_L_gear" reason="Adjacent"/>
+    <disable_collisions link1="link5" link2="link_R_gear" reason="Adjacent"/>
+    <disable_collisions link1="link5" link2="link_L_pivot" reason="Adjacent"/>
+    <disable_collisions link1="link5" link2="link_R_pivot" reason="Adjacent"/>
+    
+    <disable_collisions link1="link_L_gear" link2="link_L_arm" reason="Adjacent"/>
+    <disable_collisions link1="link_R_gear" link2="link_R_arm" reason="Adjacent"/>
+
+</robot>

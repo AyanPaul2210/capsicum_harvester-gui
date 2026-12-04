@@ -1,0 +1,39 @@
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+
+joint_limits: # Fixed the underscore here
+  joint1:
+    has_velocity_limits: true
+    max_velocity: 2.0 # Safer starting value
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+
+  joint2:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+
+  joint3:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+
+  joint4:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+
+  joint5:
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+
+  joint_R_gear:
+    has_velocity_limits: true
+    max_velocity: 1.0 # Gripper usually moves slower
+    has_acceleration_limits: true
+    max_acceleration: 2.0
