@@ -1,0 +1,387 @@
+/* ──────────────────────────────────────────────────────────────────────
+   capsicum_harvester — dark UI
+   Reference vocabulary: Tesla mobile · Polestar · Linear.
+   Pure black canvas, restrained cool-blue accent, hairline borders.
+
+   Palette
+     bg              #000000
+     surface         #0a0a0a
+     elevated        #111114
+     hairline        rgba(255,255,255,0.08)
+     hairline-strong rgba(255,255,255,0.14)
+     text            #f5f5f7
+     muted           #8e8e93
+     subtle          #5a5a60
+     accent          #6E8FE8        cool steel blue
+     accent-hi       #8AA4ED
+     accent-lo       #4F73D7
+     ok              #34C759
+     warn            #FF9F0A
+     down / estop    #FF453A
+   ──────────────────────────────────────────────────────────────────── */
+
+* {
+    font-family: "Inter", "SF Pro Text", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+}
+
+QMainWindow {
+    background: #000000;
+    color: #f5f5f7;
+    font-size: 10pt;
+}
+QWidget {
+    background: transparent;
+    color: #f5f5f7;
+    font-size: 10pt;
+}
+
+QStatusBar {
+    background: rgba(0, 0, 0, 0.85);
+    color: #9898a4;
+    border: none;
+    font-size: 8pt;
+}
+QStatusBar::item { border: none; }
+
+/* ── Tabs — text-only, underline indicator (Linear/Polestar) ────────── */
+QTabWidget::pane {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    top: -1px;
+}
+QTabBar {
+    background: transparent;
+    qproperty-drawBase: 0;
+}
+QTabBar::tab {
+    background: transparent;
+    color: #a0a0ac;
+    padding: 12px 18px 10px 18px;
+    border: none;
+    margin: 0;
+    font-size: 10pt;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+QTabBar::tab:hover:!selected { color: #d0d0d8; }
+QTabBar::tab:selected {
+    color: #f5f5f7;
+    border-bottom: 1.5px solid #6E8FE8;
+}
+
+/* ── Generic buttons — flat, glass surface, hairline border ─────────── */
+QPushButton {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+QPushButton:hover    { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.48); }
+QPushButton:pressed  { background: rgba(255, 255, 255, 0.08); }
+QPushButton:checked  { background: rgba(110, 143, 232, 0.30); border-color: #6E8FE8; color: #ffffff; }
+QPushButton:disabled { color: #a8a8b4; border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); }
+
+/* ── Section group boxes — softened ─────────────────────────────────── */
+QGroupBox#section {
+    background: transparent;
+    border: none;
+    margin-top: 18px;
+    padding: 18px 0 4px 0;
+    font-weight: 600;
+    color: #c0c0c8;
+}
+QGroupBox#section::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0;
+    color: #a0a0b0;
+    font-size: 8.5pt;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+}
+
+/* ── Logs view ──────────────────────────────────────────────────────── */
+QPlainTextEdit#logView {
+    background: rgba(0, 0, 0, 0.42);
+    color: #e0e4e8;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 9pt;
+    selection-background-color: #6E8FE8;
+    selection-color: #000000;
+    padding: 10px;
+}
+
+/* ── Sliders (legacy — used by speed/joints; new drive uses custom) ── */
+QSlider::groove:horizontal {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    border-radius: 2px;
+    height: 4px;
+}
+QSlider::sub-page:horizontal {
+    background: #8AA4ED;
+    border-radius: 2px;
+}
+QSlider::add-page:horizontal {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    background: #f5f5f7;
+    border: none;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+QSlider::handle:horizontal:hover    { background: #ffffff; }
+QSlider::handle:horizontal:disabled { background: #3a3a40; }
+
+/* ── Spin / line edits ─────────────────────────────────────────────── */
+QSpinBox, QLineEdit, QDoubleSpinBox {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 6px;
+    padding: 5px 9px;
+    selection-background-color: #6E8FE8;
+    selection-color: #000000;
+}
+QSpinBox:focus, QLineEdit:focus, QDoubleSpinBox:focus { border-color: #6E8FE8; }
+QSpinBox::up-button, QSpinBox::down-button,
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width: 14px; border: none; }
+
+/* ── Checkbox — pill style for auto cycle ──────────────────────────── */
+QCheckBox#autoCycle {
+    spacing: 12px;
+    font-weight: 600;
+    font-size: 10pt;
+    padding: 6px 0;
+    color: #c0c0c8;
+}
+QCheckBox#autoCycle::indicator {
+    width: 36px; height: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.10);
+}
+QCheckBox#autoCycle::indicator:hover    { border-color: rgba(255, 255, 255, 0.42); }
+QCheckBox#autoCycle::indicator:checked  {
+    background: #6E8FE8;
+    border-color: #6E8FE8;
+}
+QCheckBox#autoCycle:checked { color: #f5f5f7; }
+
+QCheckBox {
+    color: #e0e0e8;
+    spacing: 8px;
+}
+QCheckBox::indicator {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.10);
+}
+QCheckBox::indicator:checked {
+    background: #6E8FE8;
+    border-color: #6E8FE8;
+}
+
+/* ── Connection bar (legacy + new dot style) ───────────────────────── */
+QWidget#connectionBar {
+    background: transparent;
+    border: none;
+}
+QFrame#dot {
+    border-radius: 4px;
+    background: #3a3a40;
+    border: none;
+}
+QFrame#dot[state="ok"]      { background: #34C759; }
+QFrame#dot[state="down"]    { background: #FF453A; }
+QFrame#dot[state="warn"]    { background: #FF9F0A; }
+QFrame#dot[state="unknown"] { background: #3a3a40; }
+
+/* Legacy LED (kept so older code paths don't blow up) */
+QFrame#led {
+    border-radius: 4px;
+    background: #3a3a40;
+    border: none;
+    min-width: 8px;
+    max-width: 8px;
+    min-height: 8px;
+    max-height: 8px;
+}
+QFrame#led[state="ok"]      { background: #34C759; }
+QFrame#led[state="down"]    { background: #FF453A; }
+QFrame#led[state="warn"]    { background: #FF9F0A; }
+QFrame#led[state="unknown"] { background: #3a3a40; }
+
+/* ── Joint state bars (legacy) ─────────────────────────────────────── */
+QProgressBar#jointBar {
+    background: rgba(255, 255, 255, 0.04);
+    border: none;
+    border-radius: 3px;
+    text-align: center;
+    color: transparent;
+    height: 6px;
+}
+QProgressBar#jointBar::chunk {
+    background: #6E8FE8;
+    border-radius: 3px;
+}
+QProgressBar#jointBar[stale="true"]::chunk { background: #3a3a40; }
+
+/* ── Camera viewport ───────────────────────────────────────────────── */
+QLabel#cameraView {
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    color: #3a3a40;
+    font-size: 10pt;
+}
+
+/* ── Drive-tab specific ─────────────────────────────────────────────── */
+QLabel#driveTitle {
+    color: #f5f5f7;
+    font-size: 13pt;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+QLabel#driveCaption {
+    color: #a0a0b0;
+    font-size: 9pt;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+QLabel#driveValue {
+    color: #ffffff;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 11pt;
+    font-weight: 500;
+}
+QLabel#driveValueMuted {
+    color: #a0a0b0;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 11pt;
+}
+QLabel#driveStateChip {
+    color: #6E8FE8;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: rgba(110, 143, 232, 0.10);
+    border: 1px solid rgba(110, 143, 232, 0.30);
+    border-radius: 10px;
+}
+QLabel#driveStateChip[state="idle"] {
+    color: #a0a0b0;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.20);
+}
+QLabel#driveStateChip[state="active"] {
+    color: #6E8FE8;
+    background: rgba(110, 143, 232, 0.10);
+    border-color: rgba(110, 143, 232, 0.40);
+}
+QLabel#driveStateChip[state="warn"] {
+    color: #FF9F0A;
+    background: rgba(255, 159, 10, 0.10);
+    border-color: rgba(255, 159, 10, 0.35);
+}
+
+/* ── Misc labels ───────────────────────────────────────────────────── */
+QLabel#metric {
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace;
+    font-size: 10pt;
+    color: #e0e4e8;
+}
+QLabel#hint {
+    color: #9898a8;
+    font-size: 9pt;
+    letter-spacing: 0.2px;
+}
+QLabel#jointLabel {
+    color: #c0c0c8;
+    font-weight: 500;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+/* ── Scrollbars — nearly invisible ─────────────────────────────────── */
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+    min-height: 24px;
+}
+QScrollBar::handle:vertical:hover { background: rgba(255, 255, 255, 0.36); }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 8px;
+    margin: 2px;
+}
+QScrollBar::handle:horizontal {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+    min-width: 24px;
+}
+QScrollBar::handle:horizontal:hover { background: rgba(255, 255, 255, 0.36); }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+
+/* ── Tooltip ────────────────────────────────────────────────────────── */
+QToolTip {
+    background: #1a1a1c;
+    color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 9pt;
+}
+
+/* ── Legacy: preset chip buttons on Arm tab (will be redone later) ──── */
+QPushButton#presetChip {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-weight: 500;
+}
+QPushButton#presetChip:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ── Legacy E-STOP / pad fallbacks (Drive replaces these; left so       */
+/*    other tabs that copy classes don't suddenly look broken) ───────── */
+QPushButton#estop {
+    background: #FF453A;
+    color: #ffffff;
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+QPushButton#pad {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 11pt;
+}
+QPushButton#pad:hover   { background: rgba(255, 255, 255, 0.22); }
+QPushButton#pad:pressed { background: rgba(110, 143, 232, 0.28); }
